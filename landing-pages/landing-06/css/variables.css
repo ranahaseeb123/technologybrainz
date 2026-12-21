@@ -1,0 +1,12 @@
+﻿:root {
+  --ink:#040e1b;
+  --line:#a7d5ff38;
+  --muted:#b2c4d8;
+  --ice:#83d4ff;
+  --body:Arial,Helvetica,sans-serif;
+  --title:clamp(3.2rem,6.9vw,7rem);
+  --gap:clamp(80px,9vw,150px);
+  --radius:18px;
+  --bar:84px;
+  --width:1320px;
+}

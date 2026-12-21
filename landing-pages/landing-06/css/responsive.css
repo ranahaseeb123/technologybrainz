@@ -1,0 +1,56 @@
+﻿@media(max-width:1160px) {
+  .bar .call { display:none }
+  .hero { min-height:auto; padding-block:76px }
+  .copy .lead { max-width:34ch }
+}
+@media(max-width:900px) {
+  :root { --bar:74px }
+  .bar { gap:12px }
+  .bar img { width:78px }
+  .menu { display:block; order:4 }
+  .menu::before { content:'☰' }
+  .menu[aria-expanded=true]::before { content:'×' }
+  .motion { margin-left:auto }
+  nav { position:absolute; inset:100% 0 auto; background:var(--navy); padding:16px 6% 26px; display:block; max-height:calc(100dvh - var(--bar)); overflow:auto; visibility:hidden; transform:translateY(-10px); opacity:0; transition:opacity var(--ease),transform var(--ease) }
+  nav.open { visibility:visible; opacity:1; transform:none }
+  nav a,nav summary { display:block; padding:13px 0 }
+  .dropdown { position:static; width:auto; max-height:none; padding:8px; background:var(--ink) }
+  .hero { grid-template-columns:50% 50%; padding-block:54px }
+  h1 { font-size:10.4vw }
+  .actions { gap:12px; font-size:.92rem }
+  .chapter,.feature { grid-template-columns:1fr; gap:30px }
+  .feature figure { width:min(90%,450px); margin:auto }
+  #process br { display:none }
+  .stage { padding-block:72px }
+  .closing { flex-wrap:wrap }
+}
+@media(max-width:700px) {
+  .bar { gap:7px }
+  .bar .btn { padding-inline:14px; font-size:.84rem; gap:7px }
+  .hero { grid-template-columns:1fr; gap:36px; padding-block:42px }
+  h1 { font-size:clamp(4.6rem,19vw,6.8rem); margin-top:18px }
+  .label { font-size:.68rem }
+  .scene { width:92%; max-width:430px }
+  .lettering { font-size:13px }
+  .copy .lead { margin-top:32px }
+  .actions { gap:20px; margin-top:22px }
+  .actions .btn { min-height:48px; padding-inline:18px; gap:9px }
+  .ticker div { font-size:2.8rem }
+  .band-2 .ticker div { font-size:2rem }
+  article { grid-template-columns:1fr; gap:20px; padding-block:40px }
+  article:nth-of-type(even) figure { order:0 }
+  .detail h3 { margin:10px 0 }
+  .tags { font-size:.68rem }
+  .frame { aspect-ratio:1.35 }
+  .frame::after { width:36px; line-height:36px }
+  .gallery b { letter-spacing:-.05em }
+  .closing { flex-direction:column; align-items:start }
+  .seal { align-self:end }
+  footer { flex-direction:column }
+  footer small { order:5 }
+}
+@media(prefers-reduced-motion:reduce) {
+  .ticker,.ticker div { width:auto; white-space:normal; text-align:center }
+  .ticker div { display:block; font-size:clamp(1.4rem,3vw,3rem) }
+  .ticker i:last-child,.ticker div+div { display:none }
+}
