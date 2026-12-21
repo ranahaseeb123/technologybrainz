@@ -1,12 +1,52 @@
-﻿:root {
+﻿/* Landing 06 — Digital Futures: design tokens */
+:root {
+  /* Brand (shared values re-declared for clarity) */
+  --blue:#075B99;
+  --yellow:#FFCA05;
+  --navy:#071827;
+  --light:#F5F7F9;
+  --text:#132738;
+
+  /* Concept palette */
   --ink:#040e1b;
-  --line:#a7d5ff38;
-  --muted:#b2c4d8;
+  --ink-2:#06182a;
+  --panel:#0a2238;
   --ice:#83d4ff;
-  --body:Arial,Helvetica,sans-serif;
-  --title:clamp(3.2rem,6.9vw,7rem);
-  --gap:clamp(80px,9vw,150px);
-  --radius:18px;
+  --muted:#a9bdd2;
+  --line:rgba(167,213,255,.16);
+  --line-strong:rgba(167,213,255,.32);
+
+  /* Typography */
+  --font-display:'Syne','Arial Black',Arial,sans-serif;
+  --font-body:'Inter',Arial,Helvetica,sans-serif;
+  --font-serif:'Instrument Serif',Georgia,serif;
+  --body:var(--font-body);
+
+  --fs-hero:clamp(2.6rem,5.6vw,6.4rem);
+  --fs-h2:clamp(2.4rem,5vw,5.4rem);
+  --fs-h3:clamp(1.6rem,2.6vw,2.6rem);
+  --fs-lead:clamp(1.02rem,1.25vw,1.22rem);
+  --fs-small:.78rem;
+
+  /* Spacing & layout */
+  --gap:clamp(90px,11vw,170px);
+  --gutter:clamp(18px,2.4vw,34px);
   --bar:84px;
   --width:1320px;
+
+  /* Shape & depth */
+  --radius:22px;
+  --radius-lg:32px;
+  --shadow-card:0 30px 80px -30px rgba(0,0,0,.65);
+  --glow-yellow:0 0 26px rgba(255,202,5,.6);
+
+  /* Motion */
+  --ease:.45s cubic-bezier(.2,.75,.2,1);
+  --ease-out:cubic-bezier(.16,1,.3,1);
+
+  /* Layers */
+  --z-cursor:60;
+  --z-loader:70;
+  --z-menu:40;
+  --z-nav:50;
 }
