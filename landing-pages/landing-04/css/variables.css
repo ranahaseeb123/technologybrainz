@@ -1,0 +1,8 @@
+﻿:root {
+  --display:'Barlow Condensed',Arial,sans-serif;
+  --body:'DM Sans',Arial,sans-serif;
+  --radius:0px;
+  --space:clamp(72px,9vw,155px);
+  --heading:clamp(2.35rem,4.6vw,4.6rem);
+  --surface:#f0f4f7;
+}

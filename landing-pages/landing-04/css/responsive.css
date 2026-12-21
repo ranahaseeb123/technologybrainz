@@ -1,0 +1,12 @@
+﻿@media(max-width:900px) {
+ .cover { grid-template-columns:1fr; padding-block:48px }
+ .cover img { grid-area:auto; transform:rotate(2deg); aspect-ratio:1.6 }
+ h1 { font-size:24vw }
+ .intro { max-width:70%; font-size:1rem }
+ .disc { bottom:12%; right:0 }
+ .cards article { display:block }
+ .cards h3 { margin:16px 0 }
+ .cards small { margin-top:16px }
+ .ribbon div { font-size:1.45rem }
+}
+@media(max-width:450px) { .intro { max-width:64% } }

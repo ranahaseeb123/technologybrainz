@@ -1,0 +1,20 @@
+﻿@media(max-width:1000px) {
+ .chooser { grid-template-columns:1fr }
+ .choices { padding:24px; display:grid; grid-template-columns:1fr 1fr; gap:0 26px }
+ .choices h2:not(.label) { grid-column:1/-1; margin-bottom:16px }
+ .choices button { padding:14px 0 }
+ .gallery { flex-direction:column }
+ .gallery button,.gallery button:first-child { width:100% }
+ .gallery button:nth-child(2) { margin-top:0 }
+ .gallery button:first-child .frame,.gallery button:not(:first-child) .frame { aspect-ratio:1.5 }
+}
+@media(max-width:700px) {
+ .mast { padding-block:36px 24px }
+ h1 { font-size:15vw; line-height:1 }
+ .choices { padding:18px; gap:0 12px }
+ .choices button { font-size:.84rem; gap:2px }
+ .chooser { gap:12px }
+ .panel:not([hidden]) { grid-template-columns:1fr }
+ .panel img { min-height:0; height:55vw }
+ .cards article { border-right:0; border-bottom:1px solid #abbccc }
+}

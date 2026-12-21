@@ -1,0 +1,31 @@
+﻿.hero {
+  overflow:clip; text-align:center; padding-top:clamp(48px,5.2vw,84px);
+  background:radial-gradient(ellipse at 6% 76%,#d3ecff,transparent 48%),
+    radial-gradient(ellipse at 96% 73%,#fff2bb,transparent 39%),linear-gradient(white 20%,#eef8ff);
+}
+.hero .wrap { position:relative }
+
+h1 { margin:20px auto 40px; font-size:clamp(2rem,6.05vw,86px); letter-spacing:-.055em; word-spacing:.075em }
+h1 span { display:block }
+strong,em { color:var(--blue); font-style:normal; font-weight:inherit; position:relative }
+.hero svg,article svg { stroke:currentColor; fill:none; stroke-linecap:round; stroke-linejoin:round }
+.hero svg { position:absolute; pointer-events:none }
+strong svg { right:0; width:41%; top:91%; color:var(--yellow); stroke-width:7 }
+.rays { width:6%; left:4%; top:13%; color:var(--yellow); stroke-width:7 }
+.curl { width:10%; right:7%; bottom:8%; color:var(--blue); stroke-width:4 }
+.lead { font-size:clamp(1rem,1.45vw,1.25rem); max-width:54ch; margin:auto; text-wrap:balance; color:#445969 }
+.actions { justify-content:center; gap:14px; margin-top:28px }
+.primary { background:var(--blue); color:white }
+.secondary { background:#ffffff90; border:1px solid #afbdc8 }
+.collage { display:grid; grid-template-columns:1fr 1.22fr 1fr; gap:2.3%; width:min(105%,1600px); position:relative; left:50%; transform:translateX(-50%); margin-top:clamp(54px,5vw,86px); padding-bottom:6% }
+.tile { overflow:hidden; border:6px solid white; border-radius:var(--radius); box-shadow:0 15px 44px #12365026; aspect-ratio:1.49; background:var(--navy) }
+.tile:first-child { transform:translateY(11%) rotate(-6deg) }
+.tile:last-child { transform:translateY(11%) rotate(6deg) }
+.tile img,.frame img { width:100%; height:100%; object-fit:cover; transition:scale .65s ease }
+.tile:first-child img { scale:1.82; object-position:center; transform:translate(-2%,9%) }
+.tile:nth-child(2) img { scale:1.27 }
+.tile:hover img,.frame:hover img { scale:1.08 }
+.tile:first-child:hover img { scale:1.94 }
+.tile:nth-child(2):hover img { scale:1.35 }
+
+.tile:focus-visible { outline-offset:-6px }

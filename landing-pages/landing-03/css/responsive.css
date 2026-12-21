@@ -1,0 +1,16 @@
+﻿@media(max-width:900px) {
+ .directory a { padding:20px }
+ .banner::after { width:100%; background:linear-gradient(90deg,#071827fa,#07182788) }
+ .process .split > div:last-child,.gallery,.cards { grid-template-columns:1fr }
+ .gallery button:first-child .frame,.gallery button:not(:first-child) .frame { aspect-ratio:1.65 }
+ .process h2 { margin-bottom:30px }
+}
+@media(max-width:620px) {
+ .directory { grid-template-columns:1fr; margin-top:-24px }
+ .directory a { padding:16px; border-bottom:1px solid #dce4ef }
+ .banner img { width:100% }
+ .banner { padding:64px 0 86px }
+ .cards article { display:block; padding:24px }
+ .cards p { margin:14px 0 }
+ .banner .label { font-size:.64rem }
+}

@@ -1,0 +1,9 @@
+﻿body { background:linear-gradient(#fff,#eef6fc) }
+main { padding-block:44px 90px }
+h1 { font-size:clamp(2.4rem,6vw,6rem); line-height:1; letter-spacing:-.065em; margin:32px 0 18px }
+.grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,440px),1fr)); gap:32px; margin-top:44px }
+.grid a { background:white; border:1px solid #dae6ef; border-radius:16px; overflow:hidden; transition:box-shadow var(--ease),transform var(--ease) }
+.grid a:hover { transform:translateY(-4px); box-shadow:var(--shadow) }
+.grid img { width:100%; height:auto; border-bottom:1px solid #dae6ef }
+h2 { font-size:clamp(1.2rem,2vw,1.6rem); margin:20px 24px 6px; color:var(--blue); letter-spacing:-.04em }
+.grid p { margin:0 24px 26px }

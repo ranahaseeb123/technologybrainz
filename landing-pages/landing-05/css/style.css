@@ -1,0 +1,32 @@
+﻿body { background:#fffef9 }
+h1,h2,h3,.statement,.gallery b { font-weight:500; letter-spacing:-.044em }
+.mast { padding-block:60px 44px; text-align:center; border-top:1px solid #cbd0c8 }
+h1 { font-size:clamp(4rem,9.6vw,9rem); margin:18px 0 }
+h1 em { font-style:italic; font-weight:500 }
+h1 + p { font-size:1.15rem; text-wrap:balance }
+.chooser { display:grid; grid-template-columns:1fr 2.25fr; gap:28px; align-items:stretch }
+.choices { padding:36px; border-radius:var(--radius); background:var(--navy); color:white; display:flex; flex-direction:column; justify-content:center }
+.choices h2:not(.label) { font-size:clamp(1.6rem,2.3vw,2.35rem); color:white; margin:0 0 30px }
+.choices button { border-top:1px solid #ffffff54; padding:19px 0; display:flex; justify-content:space-between; text-align:left; gap:12px }
+.choices button[aria-pressed=true],.choices button:hover { color:var(--yellow); font-weight:bold }
+.choices button[aria-pressed=true] span { transform:rotate(45deg) }
+.panel:not([hidden]) { display:grid; grid-template-columns:1.7fr 1fr; height:100%; background:#f5efce; border-radius:var(--radius); overflow:hidden }
+.panel img { object-fit:cover; object-position:left center; width:100%; height:100%; min-height:390px }
+.panel > div { padding:28px; align-self:center }
+.panel h3 { font-size:clamp(1.7rem,2.7vw,2.8rem) }
+.panel p { margin:18px 0 }
+.panel a { border-bottom:1px solid; color:var(--blue); font-weight:bold }
+.growth img { border-radius:50% 50% 12px 12px; aspect-ratio:1.15; object-fit:cover }
+.cards { gap:0; border-block:1px solid #abbccc }
+.cards article { border-radius:0; background:none; border-right:1px solid #abbccc }
+.cards article:last-child { border:0 }
+#services,.people { background:#f5efce; color:var(--navy) }
+.people h2,.people h3,.people .label,.roles span { color:var(--navy) }
+.roles div { border-color:#a9a182 }
+.gallery { display:flex; align-items:start; gap:24px }
+.gallery button,.gallery button:first-child { display:block; flex:1 }
+.gallery button:nth-child(2) { margin-top:8vw }
+.gallery button:first-child .frame,.gallery button:not(:first-child) .frame { aspect-ratio:1; width:100% }
+.process { background:var(--blue) }
+.faq summary,.process summary { font-family:var(--display); font-weight:500 }
+#contact { background:#f5efce }
