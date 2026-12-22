@@ -1,7 +1,0 @@
-﻿:root {
-  --display:'Plus Jakarta Sans',Arial,sans-serif;
-  --body:'DM Sans',Arial,sans-serif;
-  --radius:clamp(18px,2vw,32px);
-  --space:clamp(70px,8.5vw,140px);
-  --heading:clamp(2.4rem,5vw,4.7rem);
-}

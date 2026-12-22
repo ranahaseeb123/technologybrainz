@@ -1,0 +1,143 @@
+/* ==========================================================================
+   Technology Brainz V5: design tokens
+   Every color and font in the page comes from these variables.
+   Change a value here and it updates everywhere.
+   ========================================================================== */
+:root {
+  /* ---------- Fonts ---------- */
+  --font-display: 'Bricolage Grotesque', system-ui, sans-serif;
+  --font-body: 'Instrument Sans', system-ui, sans-serif;
+
+  /* ---------- Core colors (brand, text, surfaces, status) ---------- */
+  --color-white: #FFFFFF;
+  --color-black: #000000;
+  --color-blue: #2F5BFF;
+  --color-violet: #7A4DFF;
+  --color-magenta: #C13CF0;
+  --color-cyan: #13B6D6;
+  --color-blue-dark: #1F3FD1;
+  --color-violet-deep: #5B34D6;
+  --color-violet-strong: #6A3FF0;
+  --color-cyan-light: #8FE6F7;
+  --color-orange: #FF8A3D;
+  --color-pink: #E0459B;
+  --color-amber: #FFB020;
+  --color-green: #10B981;
+  --color-success: #16A34A;
+  --color-success-dark: #166534;
+  --color-success-light: #DCFCE7;
+  --color-ink: #0F1B3D;
+  --color-ink-soft: #26315A;
+  --color-text: #4A5275;
+  --color-text-on-dark: #B8BEE6;
+  --color-text-muted-on-dark: #AEB4DC;
+  --color-navy: #0B0D2A;
+  --color-navy-violet: #17124A;
+  --color-border: #E3E8F4;
+  --color-border-strong: #D5DDEE;
+  --color-surface-lavender: #F4F0FF;
+  --color-surface-blue: #EEF3FF;
+  --color-surface-violet: #F6F3FF;
+
+  /* ---------- Extended palette (tints and shades used by illustrations and cards) ---------- */
+  --color-amber-30: #FFFBEF;
+  --color-amber-80: #FFF4D6;
+  --color-amber-200: #F8DFA0;
+  --color-amber-380: #FFC23D;
+  --color-amber-520: #F5B300;
+  --color-blue-50: #EDF1F8;
+  --color-blue-50-2: #E4E6FF;
+  --color-blue-90: #DDE3F2;
+  --color-blue-90-2: #D7DAF7;
+  --color-blue-120: #CDD7F2;
+  --color-blue-140: #C9CEF0;
+  --color-blue-140-2: #D0D5E8;
+  --color-blue-160: #C9CDE4;
+  --color-blue-170: #C3CBE3;
+  --color-blue-190: #9DB4FF;
+  --color-blue-220: #B5BCD8;
+  --color-blue-230: #9FB2E8;
+  --color-blue-240: #A9AEDA;
+  --color-blue-270: #A6ADCE;
+  --color-blue-320: #5B8BFF;
+  --color-blue-340: #8F96C4;
+  --color-blue-350: #4C6BFF;
+  --color-blue-370: #8A94B8;
+  --color-blue-390: #7E86B8;
+  --color-blue-420: #7A86AD;
+  --color-blue-510: #2440D8;
+  --color-blue-520: #1E3BD8;
+  --color-blue-530: #5E6990;
+  --color-blue-550: #5E6688;
+  --color-blue-570: #2338B8;
+  --color-blue-620: #1B2BA8;
+  --color-blue-780: #18255A;
+  --color-blue-840: #0B1A45;
+  --color-blue-860: #0A0F3C;
+  --color-cyan-40: #EAFBFF;
+  --color-cyan-70: #E0F7FB;
+  --color-cyan-120: #CDEFF6;
+  --color-cyan-130: #BFF1FB;
+  --color-cyan-280: #7EDCF0;
+  --color-cyan-610: #0A9FBF;
+  --color-cyan-680: #0A7E98;
+  --color-cyan-730: #0A6A80;
+  --color-green-30: #F0FDF4;
+  --color-green-150: #BBF7D0;
+  --color-green-480: #34D399;
+  --color-green-710: #15803D;
+  --color-indigo-50: #EEEAFB;
+  --color-indigo-60: #E6DEFF;
+  --color-indigo-80: #E4E0F5;
+  --color-indigo-80-2: #DCD8FF;
+  --color-indigo-150: #C9C2EE;
+  --color-indigo-180: #B7A2FF;
+  --color-indigo-230: #9E8CFF;
+  --color-indigo-230-2: #A99BF0;
+  --color-indigo-320: #5B5BFF;
+  --color-indigo-330: #5A55FF;
+  --color-indigo-350: #8F86C8;
+  --color-indigo-360: #4C46FF;
+  --color-indigo-410: #5B3FF0;
+  --color-indigo-730: #2A1F6B;
+  --color-indigo-750: #22106E;
+  --color-indigo-790: #1A1258;
+  --color-indigo-830: #171642;
+  --color-indigo-850: #140846;
+  --color-magenta-50: #FBE9F7;
+  --color-magenta-630: #9D1F87;
+  --color-orange-50: #FFF1E6;
+  --color-orange-110: #FFE1C7;
+  --color-orange-660: #A24A0B;
+  --color-pink-400: #F43F5E;
+  --color-red-290: #FF6B6B;
+  --color-violet-100: #D9CCFF;
+  --color-violet-260: #A07BFF;
+  --color-violet-350: #8C4DFF;
+  --color-violet-390: #A045F0;
+  --color-violet-420: #A63BEB;
+  --color-violet-500: #5B2BD6;
+
+  /* ---------- RGB channels, for transparent colors: rgba(var(--color-x-rgb), 0.5) ---------- */
+  --color-black-rgb: 0, 0, 0;
+  --color-blue-rgb: 47, 91, 255;
+  --color-blue-140-rgb: 201, 206, 240;
+  --color-blue-860-rgb: 10, 15, 60;
+  --color-cyan-rgb: 19, 182, 214;
+  --color-cyan-light-rgb: 143, 230, 247;
+  --color-indigo-230-rgb: 158, 140, 255;
+  --color-indigo-360-rgb: 76, 70, 255;
+  --color-indigo-410-rgb: 91, 63, 240;
+  --color-indigo-830-rgb: 23, 22, 66;
+  --color-indigo-850-rgb: 20, 8, 70;
+  --color-ink-rgb: 15, 27, 61;
+  --color-magenta-rgb: 193, 60, 240;
+  --color-navy-rgb: 11, 13, 42;
+  --color-orange-rgb: 255, 138, 61;
+  --color-violet-rgb: 122, 77, 255;
+  --color-violet-350-rgb: 140, 77, 255;
+  --color-white-rgb: 255, 255, 255;
+
+  /* ---------- Gradients ---------- */
+  --gradient-brand: linear-gradient(120deg, var(--color-blue) 0%, var(--color-violet) 55%, var(--color-magenta) 100%);
+}

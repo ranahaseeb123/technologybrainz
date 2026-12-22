@@ -1,8 +1,0 @@
-﻿@media(max-width:900px) {
- .launch,#services .wrap { grid-template-columns:1fr; gap:32px }
- .launch { padding:55px 0; text-align:center }
- h1 + p { margin-inline:auto }
- .engine { width:min(100%,470px); margin:auto }
- #services .cards { grid-column:auto; grid-row:auto }
- .engine span { font-size:11px }
-}
