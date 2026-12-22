@@ -1152,6 +1152,7 @@
 }
 .post-section {
   padding-top: 0;
+  background: transparent;
 }
 .post-feature {
   position: relative;
