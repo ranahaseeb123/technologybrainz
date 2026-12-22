@@ -1566,8 +1566,8 @@ a.channel:hover {
   scroll-margin-top: 100px;
 }
 .prose-block + .prose-block {
-  margin-top: 35px;
-  padding-top: 0;
+  margin-top: 45px;
+  padding-top: 20px;
   border-top: 1px solid var(--color-indigo-80);
 }
 /* Long-form article text: element selectors keep the HTML readable for editors. */
