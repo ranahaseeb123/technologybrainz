@@ -12,11 +12,6 @@
   color: var(--color-white);
   background: rgba(var(--color-white-rgb), 0.1);
 }
-.mega-banner-actions {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 10px;
-}
 
 /* ---------- Sections ---------- */
 .page-section {
@@ -612,6 +607,10 @@
   background: rgba(var(--color-white-rgb), 0.08);
   font-size: 13px;
   color: var(--color-blue-90-2);
+}
+.feature-card:not(.feature-card-dark) .feature-tag {
+  background: var(--color-surface-lavender);
+  color: var(--color-violet-deep);
 }
 .badge-gradient {
   padding: 5px 11px;
@@ -1323,6 +1322,14 @@ a.channel:hover {
 }
 .contact-social {
   margin-top: 24px;
+}
+.contact-social .social-link {
+  color: var(--color-white);
+  transition: background .2s, border-color .2s;
+}
+.contact-social .social-link:hover {
+  background: rgba(var(--color-white-rgb), 0.12);
+  border-color: rgba(var(--color-white-rgb), 0.28);
 }
 .form-optional {
   font-weight: 400;

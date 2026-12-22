@@ -8,7 +8,7 @@
   const $ = (selector, root = document) => root.querySelector(selector);
   const $$ = (selector, root = document) => Array.from(root.querySelectorAll(selector));
 
-  /* ---------- Mega menu: opens on hover (mouse) and on click ---------- */
+  /* ---------- Mega menu: opens on hover (mouse) or from the arrow button ---------- */
   function initMegaMenu() {
     const toggle = $('[data-mega-toggle]');
     const menu = $('[data-mega-panel]');
@@ -26,7 +26,9 @@
       if (!open) openedByHover = false;
     };
 
-    toggle.addEventListener('mouseenter', () => {
+    // Hovering the Services link or its arrow opens the menu; the link itself goes to services.html.
+    const hoverTarget = toggle.closest('.nav-split') || toggle;
+    hoverTarget.addEventListener('mouseenter', () => {
       if (canHover.matches && menu.hidden) {
         setOpen(true);
         openedByHover = true;
