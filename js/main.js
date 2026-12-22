@@ -146,10 +146,34 @@
     });
   }
 
+  /* ---------- Portfolio filter ----------
+     [data-filter="all|ai|..."] buttons show the [data-category] items
+     whose space-separated category list contains the chosen value. */
+  function initFilter() {
+    const buttons = $$('[data-filter]');
+    const items = $$('[data-category]');
+    if (!buttons.length) return;
+
+    buttons.forEach((button) => {
+      button.addEventListener('click', () => {
+        const value = button.dataset.filter;
+        buttons.forEach((b) => {
+          const active = b === button;
+          b.classList.toggle('is-active', active);
+          b.setAttribute('aria-pressed', String(active));
+        });
+        items.forEach((item) => {
+          item.hidden = value !== 'all' && !item.dataset.category.split(' ').includes(value);
+        });
+      });
+    });
+  }
+
   /* ---------- Start ---------- */
   initMegaMenu();
   initMobileMenu();
   $$('[data-switch]').forEach(initSwitcher);
   initFaq();
   initContactForm();
+  initFilter();
 })();
