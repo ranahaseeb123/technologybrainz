@@ -187,6 +187,95 @@
     });
   }
 
+  /* ---------- HTML sitemap ----------
+     [data-sitemap="sitemap.xml"] is filled from the XML sitemap, so the page never
+     needs editing: each <loc> URL becomes a link to the local .html file, grouped
+     by folder (main pages, each service group, portfolio, blog). */
+  const SITEMAP_GROUPS = {
+    main: 'Main pages',
+    'services/ai': 'AI development and automation',
+    'services/software': 'Custom software and full-stack',
+    'services/cms': 'WordPress and CMS',
+    'services/seo': 'SEO services',
+    'services/design': 'UI/UX and graphic design',
+    portfolio: 'Portfolio case studies',
+    blog: 'Blog articles',
+  };
+  const SITEMAP_WORDS = {
+    ai: 'AI', seo: 'SEO', cms: 'CMS', saas: 'SaaS', php: 'PHP', faq: 'FAQ', api: 'API', n8n: 'n8n',
+    wordpress: 'WordPress', woocommerce: 'WooCommerce', laravel: 'Laravel', react: 'React', ecommerce: 'e-commerce',
+  };
+
+  // "services/ui-ux-design.html" -> "UI/UX design"
+  function sitemapName(path) {
+    const file = path.split('/').pop().replace(/\.html$/, '');
+    if (file === '' || file === 'index') return path.includes('/') ? 'Overview' : 'Home';
+    const words = file.split('-').map((w) => SITEMAP_WORDS[w] || w);
+    const name = words.join(' ').replace('ui ux', 'UI/UX');
+    return /^n8n/.test(name) ? name : name.charAt(0).toUpperCase() + name.slice(1);
+  }
+
+  function initSitemap() {
+    const root = $('[data-sitemap]');
+    if (!root) return;
+    const status = $('.sitemap-status', root);
+
+    fetch(root.dataset.sitemap)
+      .then((response) => {
+        if (!response.ok) throw new Error(response.status);
+        return response.text();
+      })
+      .then((xml) => {
+        const doc = new DOMParser().parseFromString(xml, 'application/xml');
+        const groups = new Map(Object.keys(SITEMAP_GROUPS).map((key) => [key, []]));
+        let total = 0;
+
+        Array.from(doc.getElementsByTagName('loc')).forEach((loc) => {
+          // https://technologybrainz.com/services/ai/ -> services/ai/index.html (relative, so it works on any host)
+          let path = new URL(loc.textContent.trim()).pathname.replace(/^\//, '');
+          if (path === '' || path.endsWith('/')) path += 'index.html';
+          const parts = path.split('/');
+          const key = parts.length === 1 ? 'main' : parts.slice(0, parts[0] === 'services' ? 2 : 1).join('/');
+          if (!groups.has(key)) groups.set(key, []);
+          groups.get(key).push(path);
+          total += 1;
+        });
+
+        root.textContent = '';
+        groups.forEach((paths, key) => {
+          if (!paths.length) return;
+          const group = document.createElement('div');
+          group.className = 'sitemap-group';
+          const title = document.createElement('h2');
+          title.className = 'sitemap-title';
+          title.textContent = SITEMAP_GROUPS[key] || sitemapName(key);
+          const count = document.createElement('span');
+          count.className = 'sitemap-count';
+          count.textContent = paths.length;
+          title.append(count);
+          const list = document.createElement('ul');
+          list.className = 'sitemap-list';
+          paths.forEach((path) => {
+            const item = document.createElement('li');
+            const link = document.createElement('a');
+            link.className = 'sitemap-link';
+            link.href = path;
+            link.textContent = sitemapName(path);
+            item.append(link);
+            list.append(item);
+          });
+          group.append(title, list);
+          root.append(group);
+        });
+
+        const pill = $('[data-sitemap-total]');
+        if (pill) pill.textContent = total + ' pages';
+      })
+      .catch(() => {
+        if (status) status.textContent = 'The page list could not be loaded. Please try again later.';
+      });
+  }
+
   /* ---------- Start ---------- */
   initMegaMenu();
   initMobileMenu();
@@ -195,4 +284,5 @@
   initContactForm();
   initFilter();
   initApplyRole();
+  initSitemap();
 })();
