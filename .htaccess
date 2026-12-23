@@ -8,8 +8,11 @@ DirectoryIndex index.html index.php
 RewriteEngine On
 
 # Block private files and folders
-RewriteRule ^(config\.php|includes/|node_modules/|package(-lock)?\.json|README\.md) - [F,L,NC]
+RewriteRule ^(config\.php|includes/|node_modules/|SEO-strategy/|package(-lock)?\.json|README\.md) - [F,L,NC]
 RewriteRule (^|/)\. - [F,L]
+
+# Renamed pages (SEO strategy): old address -> new address
+RewriteRule ^services/seo/seo-services(\.html)?/?$ /services/seo/small-business-seo [R=301,L,NC]
 
 # Clean URLs: /services/ai/index.html -> /services/ai/
 RewriteCond %{THE_REQUEST} \s/+((?:[^?\s]*/)?)index\.html[\s?] [NC]
