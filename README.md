@@ -42,3 +42,20 @@ npm run build
 ## Images
 
 Photos are WebP. The `.jpg` copies that remain are used only for social sharing previews (`og:image`) and structured data.
+
+## Forms (contact, home page and careers)
+
+The forms are sent by `form-handler.php` to the address in `config.php` (info@technologybrainz.com).
+The careers form attaches the CV (PDF or Word, up to 5 MB). The success and error messages appear
+inside the form card; there is no separate thank-you page.
+
+On the live server (PHP 7.4 or newer):
+
+1. Open `config.php` and fill in the SMTP details (host, port, encryption, username, password)
+   from your hosting or email provider. Keep `mail_from` on your own domain.
+2. Do not commit the real SMTP password to a public repository; edit `config.php` on the server.
+3. Send a test message from the contact page and the careers page. If it fails, set
+   `'debug' => true` briefly to see the reason on the form, then set it back to `false`.
+
+`.htaccess` serves the clean URLs on Apache/cPanel (`/about` loads `about.html`) and blocks
+public access to `config.php` and `includes/`. The forms do not work on GitHub Pages, which cannot run PHP.

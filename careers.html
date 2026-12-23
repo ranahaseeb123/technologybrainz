@@ -258,7 +258,8 @@
 <ul class="career-apply-points"><li class="cta-band-point"><svg class="stroke-cyan-light icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5 10 17 19 7"></path></svg>Choose a position, or send a general application</li><li class="cta-band-point"><svg class="stroke-cyan-light icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5 10 17 19 7"></path></svg>Attach your CV and a link to your work</li><li class="cta-band-point"><svg class="stroke-cyan-light icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5 10 17 19 7"></path></svg>We reply with next steps</li></ul>
 </div>
 <div class="contact-form-card career-form-card">
-<form class="contact-form" data-form-view="form" data-contact-form>
+<form class="contact-form" data-form-view="form" data-contact-form action="form-handler.php" method="post" enctype="multipart/form-data">
+<input type="hidden" name="form_type" value="careers"><label class="form-hp" aria-hidden="true">Leave this field empty<input type="text" name="website" tabindex="-1" autocomplete="off"></label>
 <h3 class="form-title">Send your application</h3>
 <div class="form-row">
 <label class="form-label">Full name<input class="form-field" type="text" name="name" autocomplete="name" placeholder="Your full name" required></label>
@@ -271,14 +272,15 @@
 </div>
 <label class="form-label">CV (PDF or Word)<input class="form-field form-file" type="file" name="cv" accept=".pdf,.doc,.docx" required></label>
 <label class="form-label"><span>Why do you want to join? <span class="form-optional">(optional)</span></span><textarea class="form-field form-textarea" name="message" rows="3" placeholder="A few lines about you and the work you enjoy"></textarea></label>
+<p class="form-error" role="alert" data-form-error hidden></p>
 <button type="submit" class="btn btn-primary btn-lg form-submit">Send my application</button>
 <p class="form-note">We use your details only to review your application.</p>
 </form>
-<div data-form-view="sent" hidden class="fade-up form-success">
+<div data-form-view="sent" role="status" hidden class="fade-up form-success">
 <span class="form-success-icon"><svg class="stroke-success-dark icon" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5 10 17 19 7"></path></svg></span>
-<p class="form-success-title">Thank you for applying</p>
-<p class="form-success-text">This is a design prototype, so your application was not sent. On the live website, our hiring team will receive it and reply with next steps.</p>
-<button type="button" class="btn btn-secondary" data-form-reset>Back to the form</button>
+<p class="form-success-title">Application received</p>
+<p class="form-success-text">Thanks for your interest in joining Technology Brainz. Our hiring team will review your CV and email you about next steps. If your profile fits an open role, we’ll invite you to an introductory call.</p>
+<button type="button" class="btn btn-secondary" data-form-reset>Send another application</button>
 </div>
 </div>
 </div>

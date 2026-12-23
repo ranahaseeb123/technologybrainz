@@ -26,6 +26,9 @@
   --color-success: #16A34A;
   --color-success-dark: #166534;
   --color-success-light: #DCFCE7;
+  --color-error: #B42318;
+  --color-error-light: #FEF3F2;
+  --color-error-border: #FECDCA;
   --color-ink: #0F1B3D;
   --color-ink-soft: #26315A;
   --color-text: #4A5275;

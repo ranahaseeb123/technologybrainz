@@ -133,16 +133,66 @@
     });
   }
 
-  /* ---------- Contact form (design prototype: nothing is sent) ---------- */
+  /* ---------- Contact and careers forms ----------
+     Sent in the background to form-handler.php (settings in config.php), which emails
+     them to info@technologybrainz.com. On success the form card shows the thank-you
+     message; on failure the reason appears above the button and the input is kept. */
+  const FORM_ERROR = 'We couldn’t send your message just now. Please try again in a few minutes, or email us directly at info@technologybrainz.com.';
+  const FORM_OFFLINE = 'We couldn’t connect to our server. Please check your internet connection and try again.';
+
   function initContactForm() {
     const form = $('[data-contact-form]');
     const success = $('[data-form-view="sent"]');
     if (!form || !success) return;
 
-    form.addEventListener('submit', (e) => {
-      e.preventDefault();
+    const error = $('[data-form-error]', form);
+    const button = $('.form-submit', form);
+    const buttonText = button ? button.textContent : '';
+    success.setAttribute('tabindex', '-1');
+
+    const showSent = () => {
       form.hidden = true;
       success.hidden = false;
+      success.focus({ preventScroll: true });
+    };
+    const showError = (message) => {
+      if (!error) return;
+      error.textContent = message || FORM_ERROR;
+      error.hidden = false;
+      error.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
+    };
+    const setBusy = (busy) => {
+      if (!button) return;
+      button.disabled = busy;
+      button.setAttribute('aria-busy', String(busy));
+      button.textContent = busy ? 'Sending…' : buttonText;
+    };
+
+    // Without JavaScript the handler redirects back here with ?form=sent or ?form=error.
+    const status = new URLSearchParams(window.location.search).get('form');
+    if (status === 'sent') showSent();
+    if (status === 'error') showError();
+
+    form.addEventListener('submit', (e) => {
+      e.preventDefault();
+      if (error) error.hidden = true;
+      setBusy(true);
+      fetch(form.action, {
+        method: 'POST',
+        body: new FormData(form),
+        headers: { 'X-Requested-With': 'fetch', Accept: 'application/json' },
+      })
+        .then((response) => response.json().catch(() => ({ ok: false })))
+        .then((result) => {
+          if (result.ok) {
+            form.reset();
+            showSent();
+          } else {
+            showError(result.message);
+          }
+        })
+        .catch(() => showError(navigator.onLine === false ? FORM_OFFLINE : FORM_ERROR))
+        .finally(() => setBusy(false));
     });
 
     const reset = $('[data-form-reset]');
@@ -221,7 +271,7 @@
     if (!root) return;
     const status = $('.sitemap-status', root);
 
-    fetch(root.dataset.sitemap)
+    fetch(root.dataset.sitemap, { cache: "no-cache" }) // always check for a newer sitemap.xml
       .then((response) => {
         if (!response.ok) throw new Error(response.status);
         return response.text();
