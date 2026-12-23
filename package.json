@@ -1,0 +1,13 @@
+{
+  "name": "technologybrainz-website",
+  "private": true,
+  "description": "Technology Brainz static website. Builds the minified CSS and JS the pages load.",
+  "scripts": {
+    "build": "npm run build:css && npm run build:js",
+    "build:css": "esbuild css/site.css --bundle --minify --external:*.woff2 --outfile=css/site.min.css --log-level=warning",
+    "build:js": "esbuild js/main.js --minify --target=es2018 --outfile=js/main.min.js --log-level=warning"
+  },
+  "devDependencies": {
+    "esbuild": "^0.28.2"
+  }
+}

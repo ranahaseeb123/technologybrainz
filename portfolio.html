@@ -21,14 +21,11 @@
 <meta property="og:image:alt" content="Technology Brainz portfolio of website, branding and digital projects">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image" content="https://technologybrainz.com/images/og/portfolio.png">
-<link rel="stylesheet" href="css/fonts.css">
-<link rel="stylesheet" href="css/variables.css">
-<link rel="stylesheet" href="css/style.css">
-<link rel="stylesheet" href="css/sections.css">
-<link rel="stylesheet" href="css/pages.css">
-<link rel="stylesheet" href="css/responsive.css">
-<script src="js/main.js" defer></script>
-<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://technologybrainz.com/"},{"@type":"ListItem","position":2,"name":"Portfolio","item":"https://technologybrainz.com/portfolio.html"}]},{"@type":"CollectionPage","name":"Technology Brainz portfolio","url":"https://technologybrainz.com/portfolio.html","description":"Website development, AI automation, custom software, branding and digital marketing projects."}]}</script>
+<link rel="preload" href="fonts/bricolage-grotesque-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/instrument-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="css/site.min.css">
+<script src="js/main.min.js" defer></script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://technologybrainz.com/"},{"@type":"ListItem","position":2,"name":"Portfolio","item":"https://technologybrainz.com/portfolio.html"}]},{"@type":"CollectionPage","name":"Technology Brainz portfolio","url":"https://technologybrainz.com/portfolio.html","description":"Website development, AI automation, custom software, branding and digital marketing projects.","mainEntity":{"@type":"ItemList","numberOfItems":10,"itemListElement":[{"@type":"ListItem","position":1,"name":"AI Customer Support Chatbot for an Online Retailer","url":"https://technologybrainz.com/portfolio/ai-support-chatbot.html"},{"@type":"ListItem","position":2,"name":"Field Service Management SaaS Platform","url":"https://technologybrainz.com/portfolio/field-service-saas-platform.html"},{"@type":"ListItem","position":3,"name":"n8n Lead Automation for a Real Estate Agency","url":"https://technologybrainz.com/portfolio/n8n-real-estate-lead-automation.html"},{"@type":"ListItem","position":4,"name":"E-commerce Growth Platform","url":"https://technologybrainz.com/portfolio/ecommerce-growth-platform.html"},{"@type":"ListItem","position":5,"name":"AI Voice Receptionist for a Dental Clinic Group","url":"https://technologybrainz.com/portfolio/ai-voice-receptionist-dental-clinic.html"},{"@type":"ListItem","position":6,"name":"Inventory and Order Management Web App","url":"https://technologybrainz.com/portfolio/inventory-order-management-app.html"},{"@type":"ListItem","position":7,"name":"Personal Finance App UI/UX Design","url":"https://technologybrainz.com/portfolio/fintech-app-ui-ux-design.html"},{"@type":"ListItem","position":8,"name":"Creative Brand Identity","url":"https://technologybrainz.com/portfolio/creative-brand-identity.html"},{"@type":"ListItem","position":9,"name":"SEO Lead Generation Website","url":"https://technologybrainz.com/portfolio/seo-lead-generation-website.html"},{"@type":"ListItem","position":10,"name":"Social Media Campaign Design","url":"https://technologybrainz.com/portfolio/social-media-campaign-design.html"}]}}]}</script>
 </head>
 <body>
 <div class="page">
@@ -42,6 +39,7 @@
 <a class="nav-link" href="portfolio.html" aria-current="page" data-mega-close>Portfolio</a>
 <a class="nav-link" href="process.html" data-mega-close>Process</a>
 <a class="nav-link" href="about.html" data-mega-close>About us</a>
+<a class="nav-link" href="careers.html" data-mega-close>Careers</a>
 <a class="nav-link" href="blog.html" data-mega-close>Blog</a>
 <a class="nav-link" href="faq.html" data-mega-close>FAQ</a>
 </nav>
@@ -116,6 +114,7 @@
 <a class="nav-link mobile-nav-link" href="portfolio.html" aria-current="page" data-menu-close>Portfolio</a>
 <a class="nav-link mobile-nav-link" href="process.html" data-menu-close>Process</a>
 <a class="nav-link mobile-nav-link" href="about.html" data-menu-close>About us</a>
+<a class="nav-link mobile-nav-link" href="careers.html" data-menu-close>Careers</a>
 <a class="nav-link mobile-nav-link" href="blog.html" data-menu-close>Blog</a>
 <a class="nav-link mobile-nav-link" href="faq.html" data-menu-close>FAQ</a>
 <a class="nav-link mobile-nav-link" href="contact.html" data-menu-close>Contact</a>
@@ -135,8 +134,8 @@
 <nav aria-label="Breadcrumb"><ol class="crumb"><li class="crumb-item"><a class="crumb-link" href="index.html">Home</a></li><li class="crumb-item"><span class="crumb-current" aria-current="page">Portfolio</span></li></ol></nav>
 <div class="page-hero-center">
 <p class="fade-in hero-pill">Portfolio</p>
-<h1 class="page-hero-title">Our portfolio of website, branding and digital projects</h1>
-<p class="fade-in page-hero-lead">A selection of projects from our 2025 portfolio. AI automation case studies will be added as clients approve them.</p>
+<h1 class="page-hero-title">Our portfolio of AI, software, website and design projects</h1>
+<p class="fade-in page-hero-lead">Case studies from AI automation, software, website, design and branding projects. Open any project to see the challenge, our approach, the timeline and the results.</p>
 <div class="fade-in-late hero-actions">
 <a class="btn btn-primary btn-lg full-width-mobile" href="contact.html">Start your project</a>
 <a class="btn btn-ghost btn-lg full-width-mobile" href="services.html">See our services</a>
@@ -148,65 +147,110 @@
 <section class="page-section">
 <div class="section-inner">
 <div class="portfolio-head">
-<h2 class="section-title">Recent projects</h2>
+<h2 class="section-title">Case studies</h2>
 <div class="filter-bar" role="group" aria-label="Filter projects by service">
 <button class="filter-pill is-active" type="button" aria-pressed="true" data-filter="all">All projects</button>
+<button class="filter-pill" type="button" aria-pressed="false" data-filter="ai">AI automation</button>
+<button class="filter-pill" type="button" aria-pressed="false" data-filter="software">Software development</button>
 <button class="filter-pill" type="button" aria-pressed="false" data-filter="website">Website development</button>
+<button class="filter-pill" type="button" aria-pressed="false" data-filter="design">UI/UX design</button>
 <button class="filter-pill" type="button" aria-pressed="false" data-filter="branding">Branding</button>
 <button class="filter-pill" type="button" aria-pressed="false" data-filter="seo">SEO</button>
 <button class="filter-pill" type="button" aria-pressed="false" data-filter="marketing">Digital marketing</button>
 </div>
 </div>
 <div class="media-grid">
+<article class="media-card" data-category="ai">
+<div class="media-thumb"><img class="media-img" src="images/portfolio/ai-support-chatbot-800.webp" srcset="images/portfolio/ai-support-chatbot-800.webp 800w, images/portfolio/ai-support-chatbot-1200.webp 1200w" sizes="(min-width: 960px) 580px, 100vw" width="800" height="450" alt="Customer shopping online with a laptop and a payment card" loading="lazy" decoding="async"></div>
+<div class="media-body">
+<p class="media-meta"><span class="media-tag">AI automation</span><span class="media-tag media-tag-muted">E-commerce</span><span class="media-tag media-tag-muted">2026</span></p>
+<h3 class="media-title"><a class="media-link" href="portfolio/ai-support-chatbot.html">AI Customer Support Chatbot for an Online Retailer</a></h3>
+<p class="media-text">A website and WhatsApp chatbot trained on product, shipping and returns content that answers shoppers instantly and hands complex cases to staff.</p>
+<p class="media-foot"><span>6 weeks</span><span class="media-more">View case study <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></span></p>
+</div>
+</article>
+<article class="media-card" data-category="software">
+<div class="media-thumb"><img class="media-img" src="images/portfolio/field-service-saas-platform-800.webp" srcset="images/portfolio/field-service-saas-platform-800.webp 800w, images/portfolio/field-service-saas-platform-1200.webp 1200w" sizes="(min-width: 960px) 580px, 100vw" width="800" height="450" alt="Technician using a tablet in a workshop" loading="lazy" decoding="async"></div>
+<div class="media-body">
+<p class="media-meta"><span class="media-tag">Software development</span><span class="media-tag media-tag-muted">SaaS</span><span class="media-tag media-tag-muted">2026</span></p>
+<h3 class="media-title"><a class="media-link" href="portfolio/field-service-saas-platform.html">Field Service Management SaaS Platform</a></h3>
+<p class="media-text">A multi-tenant SaaS MVP for HVAC and maintenance companies, with job scheduling, a technician mobile view, invoicing and subscription billing.</p>
+<p class="media-foot"><span>16 weeks</span><span class="media-more">View case study <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></span></p>
+</div>
+</article>
+<article class="media-card" data-category="ai">
+<div class="media-thumb"><img class="media-img" src="images/portfolio/n8n-real-estate-lead-automation-800.webp" srcset="images/portfolio/n8n-real-estate-lead-automation-800.webp 800w, images/portfolio/n8n-real-estate-lead-automation-1200.webp 1200w" sizes="(min-width: 960px) 580px, 100vw" width="800" height="450" alt="Real estate agent smiling while working on a laptop" loading="lazy" decoding="async"></div>
+<div class="media-body">
+<p class="media-meta"><span class="media-tag">AI automation</span><span class="media-tag media-tag-muted">Real estate</span><span class="media-tag media-tag-muted">2026</span></p>
+<h3 class="media-title"><a class="media-link" href="portfolio/n8n-real-estate-lead-automation.html">n8n Lead Automation for a Real Estate Agency</a></h3>
+<p class="media-text">Self-hosted n8n workflows that capture leads from portals, ads and the website, score them with AI and route them to the right agent in seconds.</p>
+<p class="media-foot"><span>4 weeks</span><span class="media-more">View case study <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></span></p>
+</div>
+</article>
 <article class="media-card" data-category="website">
-<div class="media-thumb"><img class="media-img" src="images/portfolio/ecommerce-growth-platform-800.jpg" srcset="images/portfolio/ecommerce-growth-platform-800.jpg 800w, images/portfolio/ecommerce-growth-platform-1200.jpg 1200w" sizes="(min-width: 960px) 580px, 100vw" width="800" height="450" alt="Laptop with a miniature shopping cart and parcel, representing an e-commerce website" loading="lazy" decoding="async"></div>
+<div class="media-thumb"><img class="media-img" src="images/portfolio/ecommerce-growth-platform-800.webp" srcset="images/portfolio/ecommerce-growth-platform-800.webp 800w, images/portfolio/ecommerce-growth-platform-1200.webp 1200w" sizes="(min-width: 960px) 580px, 100vw" width="800" height="450" alt="Laptop with a miniature shopping cart and parcel, representing an e-commerce website" loading="lazy" decoding="async"></div>
 <div class="media-body">
 <p class="media-meta"><span class="media-tag">Website development</span><span class="media-tag media-tag-muted">E-commerce</span><span class="media-tag media-tag-muted">2025</span></p>
-<h3 class="media-title">E-commerce Growth Platform</h3>
-<p class="media-text">An e-commerce website development project from our 2025 portfolio, built for fast product browsing, a smooth checkout and easy updates by the client’s team.</p>
+<h3 class="media-title"><a class="media-link" href="portfolio/ecommerce-growth-platform.html">E-commerce Growth Platform</a></h3>
+<p class="media-text">A fast WooCommerce store with a custom theme, simpler checkout and easy content updates for the retailer’s team.</p>
+<p class="media-foot"><span>10 weeks</span><span class="media-more">View case study <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></span></p>
+</div>
+</article>
+<article class="media-card" data-category="ai">
+<div class="media-thumb"><img class="media-img" src="images/portfolio/ai-voice-receptionist-dental-clinic-800.webp" srcset="images/portfolio/ai-voice-receptionist-dental-clinic-800.webp 800w, images/portfolio/ai-voice-receptionist-dental-clinic-1200.webp 1200w" sizes="(min-width: 960px) 580px, 100vw" width="800" height="450" alt="Patient talking to a receptionist at a dental clinic front desk" loading="lazy" decoding="async"></div>
+<div class="media-body">
+<p class="media-meta"><span class="media-tag">AI automation</span><span class="media-tag media-tag-muted">Healthcare</span><span class="media-tag media-tag-muted">2026</span></p>
+<h3 class="media-title"><a class="media-link" href="portfolio/ai-voice-receptionist-dental-clinic.html">AI Voice Receptionist for a Dental Clinic Group</a></h3>
+<p class="media-text">An AI voice agent that answers calls after hours and at busy times, books appointments and logs every call for the front desk team.</p>
+<p class="media-foot"><span>5 weeks</span><span class="media-more">View case study <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></span></p>
+</div>
+</article>
+<article class="media-card" data-category="software">
+<div class="media-thumb"><img class="media-img" src="images/portfolio/inventory-order-management-app-800.webp" srcset="images/portfolio/inventory-order-management-app-800.webp 800w, images/portfolio/inventory-order-management-app-1200.webp 1200w" sizes="(min-width: 960px) 580px, 100vw" width="800" height="450" alt="Two warehouse workers checking stock on a tablet" loading="lazy" decoding="async"></div>
+<div class="media-body">
+<p class="media-meta"><span class="media-tag">Software development</span><span class="media-tag media-tag-muted">Wholesale</span><span class="media-tag media-tag-muted">2026</span></p>
+<h3 class="media-title"><a class="media-link" href="portfolio/inventory-order-management-app.html">Inventory and Order Management Web App</a></h3>
+<p class="media-text">A web app that replaced spreadsheets for stock, orders and deliveries, with barcode scanning and live reports for managers.</p>
+<p class="media-foot"><span>12 weeks</span><span class="media-more">View case study <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></span></p>
+</div>
+</article>
+<article class="media-card" data-category="design">
+<div class="media-thumb"><img class="media-img" src="images/portfolio/fintech-app-ui-ux-design-800.webp" srcset="images/portfolio/fintech-app-ui-ux-design-800.webp 800w, images/portfolio/fintech-app-ui-ux-design-1200.webp 1200w" sizes="(min-width: 960px) 580px, 100vw" width="800" height="450" alt="Wireframe sketches of app screens on paper" loading="lazy" decoding="async"></div>
+<div class="media-body">
+<p class="media-meta"><span class="media-tag">UI/UX design</span><span class="media-tag media-tag-muted">Fintech</span><span class="media-tag media-tag-muted">2026</span></p>
+<h3 class="media-title"><a class="media-link" href="portfolio/fintech-app-ui-ux-design.html">Personal Finance App UI/UX Design</a></h3>
+<p class="media-text">User research, flows, a Figma design system and high-fidelity prototypes for a budgeting and savings app.</p>
+<p class="media-foot"><span>8 weeks</span><span class="media-more">View case study <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></span></p>
 </div>
 </article>
 <article class="media-card" data-category="branding">
-<div class="media-thumb"><img class="media-img" src="images/portfolio/creative-brand-identity-800.jpg" srcset="images/portfolio/creative-brand-identity-800.jpg 800w, images/portfolio/creative-brand-identity-1200.jpg 1200w" sizes="(min-width: 960px) 580px, 100vw" width="800" height="450" alt="Brand strategy moodboard with colour swatches and design prints on a desk" loading="lazy" decoding="async"></div>
+<div class="media-thumb"><img class="media-img" src="images/portfolio/creative-brand-identity-800.webp" srcset="images/portfolio/creative-brand-identity-800.webp 800w, images/portfolio/creative-brand-identity-1200.webp 1200w" sizes="(min-width: 960px) 580px, 100vw" width="800" height="450" alt="Brand strategy moodboard with colour swatches and design prints on a desk" loading="lazy" decoding="async"></div>
 <div class="media-body">
 <p class="media-meta"><span class="media-tag">Branding solutions</span><span class="media-tag media-tag-muted">Brand identity</span><span class="media-tag media-tag-muted">2025</span></p>
-<h3 class="media-title">Creative Brand Identity</h3>
-<p class="media-text">A brand identity project from our 2025 portfolio, covering the visual identity and brand assets used across the client’s website and marketing.</p>
+<h3 class="media-title"><a class="media-link" href="portfolio/creative-brand-identity.html">Creative Brand Identity</a></h3>
+<p class="media-text">A new logo, visual identity and brand guidelines for a growing design studio, applied across its website and stationery.</p>
+<p class="media-foot"><span>6 weeks</span><span class="media-more">View case study <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></span></p>
 </div>
 </article>
 <article class="media-card" data-category="seo website">
-<div class="media-thumb"><img class="media-img" src="images/portfolio/seo-lead-generation-website-800.jpg" srcset="images/portfolio/seo-lead-generation-website-800.jpg 800w, images/portfolio/seo-lead-generation-website-1200.jpg 1200w" sizes="(min-width: 960px) 580px, 100vw" width="800" height="450" alt="Laptop showing a website analytics dashboard with traffic charts" loading="lazy" decoding="async"></div>
+<div class="media-thumb"><img class="media-img" src="images/portfolio/seo-lead-generation-website-800.webp" srcset="images/portfolio/seo-lead-generation-website-800.webp 800w, images/portfolio/seo-lead-generation-website-1200.webp 1200w" sizes="(min-width: 960px) 580px, 100vw" width="800" height="450" alt="Laptop showing a website analytics dashboard with traffic charts" loading="lazy" decoding="async"></div>
 <div class="media-body">
 <p class="media-meta"><span class="media-tag">SEO services</span><span class="media-tag media-tag-muted">Lead generation</span><span class="media-tag media-tag-muted">2025</span></p>
-<h3 class="media-title">SEO Lead Generation Website</h3>
-<p class="media-text">A lead generation website project from our 2025 portfolio, delivered by our SEO team and structured to rank for the client’s key services.</p>
+<h3 class="media-title"><a class="media-link" href="portfolio/seo-lead-generation-website.html">SEO Lead Generation Website</a></h3>
+<p class="media-text">A new service-area website structured around search demand, with location pages, local SEO and conversion-focused design.</p>
+<p class="media-foot"><span>12 weeks + ongoing SEO</span><span class="media-more">View case study <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></span></p>
 </div>
 </article>
-<article class="media-card" data-category="marketing">
-<div class="media-thumb"><img class="media-img" src="images/portfolio/social-media-campaign-design-800.jpg" srcset="images/portfolio/social-media-campaign-design-800.jpg 800w, images/portfolio/social-media-campaign-design-1200.jpg 1200w" sizes="(min-width: 960px) 580px, 100vw" width="800" height="450" alt="Smartphone showing Instagram, Pinterest, Twitter and Snapchat apps" loading="lazy" decoding="async"></div>
+<article class="media-card" data-category="marketing design">
+<div class="media-thumb"><img class="media-img" src="images/portfolio/social-media-campaign-design-800.webp" srcset="images/portfolio/social-media-campaign-design-800.webp 800w, images/portfolio/social-media-campaign-design-1200.webp 1200w" sizes="(min-width: 960px) 580px, 100vw" width="800" height="450" alt="Smartphone showing Instagram, Pinterest, Twitter and Snapchat apps" loading="lazy" decoding="async"></div>
 <div class="media-body">
 <p class="media-meta"><span class="media-tag">Digital marketing</span><span class="media-tag media-tag-muted">Social media</span><span class="media-tag media-tag-muted">2025</span></p>
-<h3 class="media-title">Social Media Campaign Design</h3>
-<p class="media-text">A social media campaign design project from our 2025 portfolio, with campaign visuals created for consistent posting across channels.</p>
+<h3 class="media-title"><a class="media-link" href="portfolio/social-media-campaign-design.html">Social Media Campaign Design</a></h3>
+<p class="media-text">A seasonal campaign toolkit of posts, stories, menu promotions and short animations designed for consistent posting.</p>
+<p class="media-foot"><span>4 weeks</span><span class="media-more">View case study <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></span></p>
 </div>
 </article>
 </div>
-</div>
-</section>
-
-<section class="page-section page-section-dark">
-<div aria-hidden="true" class="glow section-glow-right"></div>
-<div class="section-inner">
-<div class="section-head">
-<h2 class="section-title-light">AI automation case studies</h2>
-<div class="section-head-aside"><p class="head-text-light">We publish case studies only with client approval. These slots show what each AI case study will cover once it is ready.</p></div>
-</div>
-<div class="card-grid">
-<article class="feature-card feature-card-dark"><div class="feature-card-head"><span class="icon-lg-blue-cyan"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h16v11H9l-5 4V5Z"></path><path d="M9 10h6"></path></svg></span><span class="slot-tag">Case study slot</span></div><h3 class="feature-title">AI customer support chatbot</h3><ul class="slot-list"><li class="slot-item"><svg class="stroke-cyan-light icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5 10 17 19 7"></path></svg>The problem the client had</li><li class="slot-item"><svg class="stroke-cyan-light icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5 10 17 19 7"></path></svg>What we built and how it works</li><li class="slot-item"><svg class="stroke-cyan-light icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5 10 17 19 7"></path></svg>The measured result</li></ul></article>
-<article class="feature-card feature-card-dark"><div class="feature-card-head"><span class="icon-lg-brand"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="2"></rect><rect x="14" y="14" width="7" height="7" rx="2"></rect><path d="M10 6.5h4a3 3 0 0 1 3 3V14"></path></svg></span><span class="slot-tag">Case study slot</span></div><h3 class="feature-title">n8n lead workflow</h3><ul class="slot-list"><li class="slot-item"><svg class="stroke-cyan-light icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5 10 17 19 7"></path></svg>The problem the client had</li><li class="slot-item"><svg class="stroke-cyan-light icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5 10 17 19 7"></path></svg>What we built and how it works</li><li class="slot-item"><svg class="stroke-cyan-light icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5 10 17 19 7"></path></svg>The measured result</li></ul></article>
-<article class="feature-card feature-card-dark"><div class="feature-card-head"><span class="icon-lg-orange-pink"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v18M8 7v10M4 10v4M16 7v10M20 10v4"></path></svg></span><span class="slot-tag">Case study slot</span></div><h3 class="feature-title">AI voice agent</h3><ul class="slot-list"><li class="slot-item"><svg class="stroke-cyan-light icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5 10 17 19 7"></path></svg>The problem the client had</li><li class="slot-item"><svg class="stroke-cyan-light icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5 10 17 19 7"></path></svg>What we built and how it works</li><li class="slot-item"><svg class="stroke-cyan-light icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5 10 17 19 7"></path></svg>The measured result</li></ul></article>
-</div>
-<p class="slot-note">Want results like these for your business? See our <a class="text-link text-link-light" href="services/ai/ai-automation-services.html">AI automation services</a>.</p>
 </div>
 </section>
 
@@ -241,7 +285,7 @@
 </div>
 </div>
 <nav aria-label="Services"><p class="footer-heading">Services</p><ul class="footer-list"><li><a href="services/ai/">AI Development &amp; Automation</a></li><li><a href="services/ai/ai-chatbot-development.html">AI Chatbot Development</a></li><li><a href="services/ai/n8n-automation-services.html">n8n Automation Services</a></li><li><a href="services/software/">Custom Software &amp; Full-Stack</a></li><li><a href="services/software/saas-development.html">SaaS Development</a></li><li><a href="services/software/laravel-php-development.html">Laravel &amp; PHP Development</a></li><li><a href="services/software/react-development.html">React Development</a></li><li><a href="services/cms/">WordPress &amp; CMS Development</a></li><li><a href="services/seo/">SEO Services</a></li><li><a href="services/design/">UI/UX &amp; Graphic Design</a></li></ul></nav>
-<nav aria-label="Company"><p class="footer-heading">Company</p><ul class="footer-list"><li><a href="about.html">About us</a></li><li><a href="portfolio.html">Portfolio</a></li><li><a href="process.html">Development process</a></li><li><a href="faq.html">FAQ</a></li><li><a href="blog.html">Blog</a></li><li><a href="contact.html">Contact</a></li></ul></nav>
+<nav aria-label="Company"><p class="footer-heading">Company</p><ul class="footer-list"><li><a href="about.html">About us</a></li><li><a href="careers.html">Careers</a></li><li><a href="portfolio.html">Portfolio</a></li><li><a href="process.html">Development process</a></li><li><a href="faq.html">FAQ</a></li><li><a href="blog.html">Blog</a></li><li><a href="contact.html">Contact</a></li></ul></nav>
 <div><p class="footer-heading">Contact</p><ul class="footer-contact-list"><li>3891 Ranchview Dr.<br>Richardson, United States</li><li><a href="tel:+923051215151">+92 305 1215151</a></li><li><a href="mailto:info@technologybrainz.com">info@technologybrainz.com</a></li><li class="footer-offices"><span class="footer-offices-label">Offices</span>Pakistan, United Arab Emirates and United States</li></ul></div>
 </div>
 <div class="footer-bottom">

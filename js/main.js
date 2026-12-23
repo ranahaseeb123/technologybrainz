@@ -1,6 +1,7 @@
 /* ==========================================================================
-   Technology Brainz V5 landing page: interactions
+   Technology Brainz: site interactions (all pages)
    All content is in the HTML. This file only shows, hides and highlights it.
+   Edit this file, then run "npm run build" to update main.min.js, which the pages load.
    ========================================================================== */
 (function () {
   'use strict';
@@ -45,7 +46,7 @@
       }
     });
 
-    area.addEventListener('mouseleave', () => setOpen(false));
+    if (area) area.addEventListener('mouseleave', () => setOpen(false));
 
     // Other nav links close it on hover; links inside the menu close it on click.
     $$('[data-mega-close]').forEach((el) => {
@@ -123,8 +124,10 @@
         questions.forEach((q) => {
           const open = q === question && opening;
           q.setAttribute('aria-expanded', String(open));
-          $('.faq-icon', q).classList.toggle('is-active', open);
-          document.getElementById(q.getAttribute('aria-controls')).hidden = !open;
+          const icon = $('.faq-icon', q);
+          if (icon) icon.classList.toggle('is-active', open);
+          const answer = document.getElementById(q.getAttribute('aria-controls'));
+          if (answer) answer.hidden = !open;
         });
       });
     });
@@ -142,10 +145,13 @@
       success.hidden = false;
     });
 
-    $('[data-form-reset]').addEventListener('click', () => {
-      success.hidden = true;
-      form.hidden = false;
-    });
+    const reset = $('[data-form-reset]');
+    if (reset) {
+      reset.addEventListener('click', () => {
+        success.hidden = true;
+        form.hidden = false;
+      });
+    }
   }
 
   /* ---------- Portfolio filter ----------
@@ -171,6 +177,16 @@
     });
   }
 
+  /* ---------- Careers: an "Apply" link preselects its role in the application form ---------- */
+  function initApplyRole() {
+    const select = $('[data-role-select]');
+    if (!select) return;
+
+    $('[data-apply-role]').forEach((link) => {
+      link.addEventListener('click', () => { select.value = link.dataset.applyRole; });
+    });
+  }
+
   /* ---------- Start ---------- */
   initMegaMenu();
   initMobileMenu();
@@ -178,4 +194,5 @@
   initFaq();
   initContactForm();
   initFilter();
+  initApplyRole();
 })();

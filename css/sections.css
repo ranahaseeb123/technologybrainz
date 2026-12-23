@@ -17,6 +17,13 @@
   position: absolute;
 }
 
+/* Home page: the browser skips style, layout and paint for sections below the
+   fold until they are scrolled near, which cuts the main-thread work on load. */
+main > .hero ~ section {
+  content-visibility: auto;
+  contain-intrinsic-size: auto 900px;
+}
+
 /* ---------- Header, mega menu and mobile menu ---------- */
 .site-header {
   position: sticky;
@@ -89,6 +96,12 @@
 }
 .header-phone {
   gap: 8px;
+}
+/* the header phone button hides where the seven nav links need its space */
+@media (max-width: 1320px) {
+  .header-phone {
+    display: none;
+  }
 }
 .menu-toggle {
   width: 44px;

@@ -1,6 +1,6 @@
 /* ==========================================================================
-   Technology Brainz V5: design tokens
-   Every color and font in the page comes from these variables.
+   Technology Brainz: design tokens
+   Every color and font on the site comes from these variables.
    Change a value here and it updates everywhere.
    ========================================================================== */
 :root {
@@ -57,7 +57,6 @@
   --color-blue-190: #9DB4FF;
   --color-blue-220: #B5BCD8;
   --color-blue-230: #9FB2E8;
-  --color-blue-240: #A9AEDA;
   --color-blue-270: #A6ADCE;
   --color-blue-320: #5B8BFF;
   --color-blue-340: #8F96C4;
@@ -73,7 +72,6 @@
   --color-blue-620: #1B2BA8;
   --color-blue-780: #18255A;
   --color-blue-840: #0B1A45;
-  --color-blue-860: #0A0F3C;
   --color-cyan-40: #EAFBFF;
   --color-cyan-70: #E0F7FB;
   --color-cyan-120: #CDEFF6;
@@ -92,18 +90,15 @@
   --color-indigo-80-2: #DCD8FF;
   --color-indigo-150: #C9C2EE;
   --color-indigo-180: #B7A2FF;
-  --color-indigo-230: #9E8CFF;
   --color-indigo-230-2: #A99BF0;
   --color-indigo-320: #5B5BFF;
   --color-indigo-330: #5A55FF;
   --color-indigo-350: #8F86C8;
-  --color-indigo-360: #4C46FF;
   --color-indigo-410: #5B3FF0;
   --color-indigo-730: #2A1F6B;
   --color-indigo-750: #22106E;
   --color-indigo-790: #1A1258;
   --color-indigo-830: #171642;
-  --color-indigo-850: #140846;
   --color-magenta-50: #FBE9F7;
   --color-magenta-630: #9D1F87;
   --color-orange-50: #FFF1E6;
@@ -113,10 +108,17 @@
   --color-red-290: #FF6B6B;
   --color-violet-100: #D9CCFF;
   --color-violet-260: #A07BFF;
-  --color-violet-350: #8C4DFF;
   --color-violet-390: #A045F0;
   --color-violet-420: #A63BEB;
   --color-violet-500: #5B2BD6;
+
+  /* ---------- Process stage colors and accents (inner pages) ---------- */
+  --color-stage-indigo: #4338CA;
+  --color-stage-violet: #6D28D9;
+  --color-stage-fuchsia: #A21CAF;
+  --color-stage-teal: #0F766E;
+  --color-mint: #6EE7B7;
+  --color-lavender-light: #EDEBFF;
 
   /* ---------- RGB channels, for transparent colors: rgba(var(--color-x-rgb), 0.5) ---------- */
   --color-black-rgb: 0, 0, 0;

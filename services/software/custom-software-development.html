@@ -21,13 +21,10 @@
 <meta property="og:image:alt" content="Technology Brainz Custom software development">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image" content="https://technologybrainz.com/images/og/custom-software-development.png">
-<link rel="stylesheet" href="../../css/fonts.css">
-<link rel="stylesheet" href="../../css/variables.css">
-<link rel="stylesheet" href="../../css/style.css">
-<link rel="stylesheet" href="../../css/sections.css">
-<link rel="stylesheet" href="../../css/pages.css">
-<link rel="stylesheet" href="../../css/responsive.css">
-<script src="../../js/main.js" defer></script>
+<link rel="preload" href="../../fonts/bricolage-grotesque-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../../fonts/instrument-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../css/site.min.css">
+<script src="../../js/main.min.js" defer></script>
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://technologybrainz.com/"},{"@type":"ListItem","position":2,"name":"Services","item":"https://technologybrainz.com/services.html"},{"@type":"ListItem","position":3,"name":"Custom software and full-stack development","item":"https://technologybrainz.com/services/software/"},{"@type":"ListItem","position":4,"name":"Custom software development","item":"https://technologybrainz.com/services/software/custom-software-development.html"}]},{"@type":"Service","name":"Custom software development","serviceType":"Custom software development","url":"https://technologybrainz.com/services/software/custom-software-development.html","description":"Custom software development services: business web apps, CRMs, portals, dashboards and API integrations built around your workflow. Get a free estimate.","image":"https://technologybrainz.com/images/og/custom-software-development.png","provider":{"@type":"Organization","name":"Technology Brainz","url":"https://technologybrainz.com/","logo":"https://technologybrainz.com/images/logo-512.png","telephone":"+92 305 1215151","email":"info@technologybrainz.com"},"areaServed":["United States","United Arab Emirates","Pakistan","Worldwide"],"isRelatedTo":{"@type":"Service","name":"Custom software and full-stack development","url":"https://technologybrainz.com/services/software/"},"hasOfferCatalog":{"@type":"OfferCatalog","name":"Custom software development","itemListElement":[{"@type":"Offer","itemOffered":{"@type":"Service","name":"Business web applications"}},{"@type":"Offer","itemOffered":{"@type":"Service","name":"Custom CRM and ERP systems"}},{"@type":"Offer","itemOffered":{"@type":"Service","name":"Customer and partner portals"}},{"@type":"Offer","itemOffered":{"@type":"Service","name":"Dashboards and reporting"}},{"@type":"Offer","itemOffered":{"@type":"Service","name":"API development and integrations"}},{"@type":"Offer","itemOffered":{"@type":"Service","name":"Legacy software modernization"}}]}}]}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"What is custom software development?","acceptedAnswer":{"@type":"Answer","text":"Custom software development is designing, building and maintaining software for one organization’s specific needs, such as internal tools, customer portals, custom CRMs and dashboards, instead of using a generic product."}},{"@type":"Question","name":"How much does custom software development cost?","acceptedAnswer":{"@type":"Answer","text":"It depends on the features, user roles, integrations, data migration and design requirements. Starting with a minimum viable product keeps the first investment focused. We provide a written estimate after a free consultation."}},{"@type":"Question","name":"How long does it take to build custom software?","acceptedAnswer":{"@type":"Answer","text":"A focused internal tool takes much less time than a full platform with many user roles and integrations. We plan in small releases, so you get working software early and add features over time."}},{"@type":"Question","name":"Will I own the source code?","acceptedAnswer":{"@type":"Answer","text":"Yes. You own the source code, data and documentation. You have access to the code repository throughout the project."}},{"@type":"Question","name":"Can you integrate the software with our existing tools?","acceptedAnswer":{"@type":"Answer","text":"Yes. We connect custom software with CRMs, accounting tools, payment gateways, email platforms and any service that offers an API."}},{"@type":"Question","name":"Can you improve or rebuild our existing software?","acceptedAnswer":{"@type":"Answer","text":"Yes. We review existing code, fix issues and add features, or plan a step-by-step rebuild with safe data migration when the old system holds you back."}},{"@type":"Question","name":"Do you provide support after launch?","acceptedAnswer":{"@type":"Answer","text":"Yes. Our support plans include monitoring, security updates, bug fixes and new features, with agreed response times."}}]}</script>
 </head>
@@ -43,6 +40,7 @@
 <a class="nav-link" href="../../portfolio.html" data-mega-close>Portfolio</a>
 <a class="nav-link" href="../../process.html" data-mega-close>Process</a>
 <a class="nav-link" href="../../about.html" data-mega-close>About us</a>
+<a class="nav-link" href="../../careers.html" data-mega-close>Careers</a>
 <a class="nav-link" href="../../blog.html" data-mega-close>Blog</a>
 <a class="nav-link" href="../../faq.html" data-mega-close>FAQ</a>
 </nav>
@@ -117,6 +115,7 @@
 <a class="nav-link mobile-nav-link" href="../../portfolio.html" data-menu-close>Portfolio</a>
 <a class="nav-link mobile-nav-link" href="../../process.html" data-menu-close>Process</a>
 <a class="nav-link mobile-nav-link" href="../../about.html" data-menu-close>About us</a>
+<a class="nav-link mobile-nav-link" href="../../careers.html" data-menu-close>Careers</a>
 <a class="nav-link mobile-nav-link" href="../../blog.html" data-menu-close>Blog</a>
 <a class="nav-link mobile-nav-link" href="../../faq.html" data-menu-close>FAQ</a>
 <a class="nav-link mobile-nav-link" href="../../contact.html" data-menu-close>Contact</a>
@@ -393,7 +392,7 @@
 </div>
 </div>
 <nav aria-label="Services"><p class="footer-heading">Services</p><ul class="footer-list"><li><a href="../../services/ai/">AI Development &amp; Automation</a></li><li><a href="../../services/ai/ai-chatbot-development.html">AI Chatbot Development</a></li><li><a href="../../services/ai/n8n-automation-services.html">n8n Automation Services</a></li><li><a href="../../services/software/">Custom Software &amp; Full-Stack</a></li><li><a href="../../services/software/saas-development.html">SaaS Development</a></li><li><a href="../../services/software/laravel-php-development.html">Laravel &amp; PHP Development</a></li><li><a href="../../services/software/react-development.html">React Development</a></li><li><a href="../../services/cms/">WordPress &amp; CMS Development</a></li><li><a href="../../services/seo/">SEO Services</a></li><li><a href="../../services/design/">UI/UX &amp; Graphic Design</a></li></ul></nav>
-<nav aria-label="Company"><p class="footer-heading">Company</p><ul class="footer-list"><li><a href="../../about.html">About us</a></li><li><a href="../../portfolio.html">Portfolio</a></li><li><a href="../../process.html">Development process</a></li><li><a href="../../faq.html">FAQ</a></li><li><a href="../../blog.html">Blog</a></li><li><a href="../../contact.html">Contact</a></li></ul></nav>
+<nav aria-label="Company"><p class="footer-heading">Company</p><ul class="footer-list"><li><a href="../../about.html">About us</a></li><li><a href="../../careers.html">Careers</a></li><li><a href="../../portfolio.html">Portfolio</a></li><li><a href="../../process.html">Development process</a></li><li><a href="../../faq.html">FAQ</a></li><li><a href="../../blog.html">Blog</a></li><li><a href="../../contact.html">Contact</a></li></ul></nav>
 <div><p class="footer-heading">Contact</p><ul class="footer-contact-list"><li>3891 Ranchview Dr.<br>Richardson, United States</li><li><a href="tel:+923051215151">+92 305 1215151</a></li><li><a href="mailto:info@technologybrainz.com">info@technologybrainz.com</a></li><li class="footer-offices"><span class="footer-offices-label">Offices</span>Pakistan, United Arab Emirates and United States</li></ul></div>
 </div>
 <div class="footer-bottom">

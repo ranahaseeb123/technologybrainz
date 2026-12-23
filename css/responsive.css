@@ -1,8 +1,8 @@
 /* ==========================================================================
-   Technology Brainz V5: responsive adjustments
+   Technology Brainz: responsive adjustments
    Most layouts are already fluid (clamp() type sizes, wrapping flex rows and
    auto-fit grids). The rules here fix the parts that need help on phones.
-   Breakpoints used across the CSS: 1100px, 1020px (mobile navigation),
+   Breakpoints used across the CSS: 1320px (header phone button), 1100px (mobile navigation),
    980px, 900px, 640px, 560px (phones) and 400px (small phones).
    ========================================================================== */
 
