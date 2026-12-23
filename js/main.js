@@ -189,8 +189,8 @@
 
   /* ---------- HTML sitemap ----------
      [data-sitemap="sitemap.xml"] is filled from the XML sitemap, so the page never
-     needs editing: each <loc> URL becomes a link to the local .html file, grouped
-     by folder (main pages, each service group, portfolio, blog). */
+     needs editing: each <loc> URL becomes a relative clean URL (about, services/ai/),
+     grouped by folder (main pages, each service group, portfolio, blog). */
   const SITEMAP_GROUPS = {
     main: 'Main pages',
     'services/ai': 'AI development and automation',
@@ -206,11 +206,12 @@
     wordpress: 'WordPress', woocommerce: 'WooCommerce', laravel: 'Laravel', react: 'React', ecommerce: 'e-commerce',
   };
 
-  // "services/ui-ux-design.html" -> "UI/UX design"
+  // "services/design/ui-ux-design" -> "UI/UX design", "blog/" -> "Blog", "services/ai/" -> "Overview"
   function sitemapName(path) {
-    const file = path.split('/').pop().replace(/\.html$/, '');
-    if (file === '' || file === 'index') return path.includes('/') ? 'Overview' : 'Home';
-    const words = file.split('-').map((w) => SITEMAP_WORDS[w] || w);
+    const segments = path.split('/').filter(Boolean);
+    if (!segments.length) return 'Home';
+    if (path.endsWith('/') && segments.length > 1) return 'Overview';
+    const words = segments.pop().replace(/\.html$/, '').split('-').map((w) => SITEMAP_WORDS[w] || w);
     const name = words.join(' ').replace('ui ux', 'UI/UX');
     return /^n8n/.test(name) ? name : name.charAt(0).toUpperCase() + name.slice(1);
   }
@@ -231,11 +232,10 @@
         let total = 0;
 
         Array.from(doc.getElementsByTagName('loc')).forEach((loc) => {
-          // https://technologybrainz.com/services/ai/ -> services/ai/index.html (relative, so it works on any host)
-          let path = new URL(loc.textContent.trim()).pathname.replace(/^\//, '');
-          if (path === '' || path.endsWith('/')) path += 'index.html';
-          const parts = path.split('/');
-          const key = parts.length === 1 ? 'main' : parts.slice(0, parts[0] === 'services' ? 2 : 1).join('/');
+          // https://technologybrainz.com/services/ai/ -> services/ai/ (relative, so it works on any host)
+          const path = new URL(loc.textContent.trim()).pathname.replace(/^\//, '');
+          const segments = path.split('/').filter(Boolean);
+          const key = segments.length <= 1 ? 'main' : segments.slice(0, segments[0] === 'services' ? 2 : 1).join('/');
           if (!groups.has(key)) groups.set(key, []);
           groups.get(key).push(path);
           total += 1;
@@ -259,7 +259,7 @@
             const item = document.createElement('li');
             const link = document.createElement('a');
             link.className = 'sitemap-link';
-            link.href = path;
+            link.href = path || './';
             link.textContent = sitemapName(path);
             item.append(link);
             list.append(item);

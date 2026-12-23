@@ -228,6 +228,9 @@
   }
 
   .stack-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
     min-height: 46px;
     padding: 0 20px;
     border-radius: 999px;
