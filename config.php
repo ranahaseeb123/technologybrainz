@@ -49,6 +49,34 @@ return [
         'timeout'    => 15,                            // seconds
     ],
 
+    /* ---------------- Database (stores every submission and CV) ---------------- */
+
+    // Create a MySQL database and user in your hosting panel (cPanel > MySQL Databases),
+    // give the user ALL PRIVILEGES on the database, then fill in the details below.
+    // The tables are created automatically on the first submission or admin login.
+    'db' => [
+        'enabled'  => true,
+        'host'     => 'localhost',                 // usually localhost on cPanel
+        'port'     => 3306,
+        'name'     => 'technologybrainz_db',       // UPDATE ON LIVE SERVER (cPanel adds a prefix, e.g. user_technologybrainz)
+        'username' => 'technologybrainz_user',     // UPDATE ON LIVE SERVER
+        'password' => '',                          // UPDATE ON LIVE SERVER
+        'charset'  => 'utf8mb4',
+    ],
+
+    /* ---------------- Admin panel (yourdomain.com/admin/) ---------------- */
+
+    'admin' => [
+        'username' => 'admin',                     // UPDATE ON LIVE SERVER
+        // Password: either plain text, or (safer) a hash made on the server with:
+        //   php -r "echo password_hash('your-password', PASSWORD_DEFAULT);"
+        // Leave empty to keep the admin panel locked.
+        'password' => '',                          // UPDATE ON LIVE SERVER
+        'session_minutes'  => 120,                 // sign out after this much inactivity
+        'max_login_tries'  => 5,                   // per IP address, per 15 minutes
+        'per_page'         => 25,                  // submissions per page in the list
+    ],
+
     /* ---------------- Careers CV upload ---------------- */
 
     'cv_max_mb'      => 5,
@@ -62,6 +90,12 @@ return [
     // Send the visitor a short "we received your message" email.
     // Off by default; turn on once SMTP is set up and tested.
     'send_confirmation' => false,
+
+    /* ---------------- Time zone ---------------- */
+
+    // Used for submission dates in emails and the admin panel. Examples: 'Asia/Karachi',
+    // 'America/Chicago', 'UTC'. Leave empty to use the server's time zone.
+    'timezone' => 'Asia/Karachi',
 
     /* ---------------- Troubleshooting ---------------- */
 

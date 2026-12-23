@@ -9,6 +9,7 @@
 define('TB_FORMS', true);
 $config = require __DIR__ . '/config.php';
 require __DIR__ . '/includes/mailer.php';
+require __DIR__ . '/includes/db.php';
 
 const TB_FORM_TYPES = ['contact', 'careers'];
 $siteHost = strtolower(preg_replace('/:\d+$/', '', $_SERVER['HTTP_HOST'] ?? ''));   // host without port
@@ -188,6 +189,42 @@ $source = $type === 'careers' ? 'Careers page' : ($page === 'home' ? 'Home page'
 $fields['Sent from'] = $source . ' (' . ($_SERVER['HTTP_HOST'] ?? '') . ')';
 $fields['Date'] = date('j F Y, H:i T');
 
+/* ---------------- Save to the database ---------------- */
+
+$submissionId = 0;
+$dbError = '';
+try {
+    $pdo = tb_db($config);
+    if ($pdo) {
+        $submissionId = tb_db_save_submission($pdo, [
+            'form_type'   => $type,
+            'source_page' => $source,
+            'name'        => $name,
+            'email'       => $email,
+            'phone'       => $phone,
+            'company'     => $fields['Company'] ?? '',
+            'service'     => $fields['Service'] ?? '',
+            'start_time'  => $fields['Start'] ?? '',
+            'position'    => $position,
+            'portfolio'   => $fields['LinkedIn or portfolio'] ?? '',
+            'message'     => $fields['Project details'] ?? ($fields['Why they want to join'] ?? ''),
+            'ip_address'  => substr($_SERVER['REMOTE_ADDR'] ?? '', 0, 45),
+            'user_agent'  => substr($_SERVER['HTTP_USER_AGENT'] ?? '', 0, 255),
+        ], $attachments[0] ?? null);
+    }
+} catch (Throwable $e) {
+    $dbError = $e->getMessage();
+    tb_log($config, 'database: ' . $dbError);
+}
+
+// Link to this submission in the admin panel (added to the email).
+$adminLink = '';
+if ($submissionId) {
+    $scheme = (!empty($_SERVER['HTTPS']) && $_SERVER['HTTPS'] !== 'off') ? 'https' : 'http';
+    $base = rtrim(str_replace('\\', '/', dirname($_SERVER['SCRIPT_NAME'] ?? '/')), '/');
+    $adminLink = $scheme . '://' . ($_SERVER['HTTP_HOST'] ?? '') . $base . '/admin/view.php?id=' . $submissionId;
+}
+
 $text = $subject . "\n\n";
 $rows = '';
 foreach ($fields as $label => $value) {
@@ -202,14 +239,17 @@ if ($attachments) {
     $text .= "CV: attached (" . $attachments[0]['name'] . ")\n";
     $rows .= '<tr><td style="padding:10px 14px;color:#5b6180;font-size:13px">CV</td><td style="padding:10px 14px;color:#0b0d2a;font-size:15px">Attached: ' . tb_e($attachments[0]['name']) . '</td></tr>';
 }
-$text .= "Reply to this email to answer " . $name . " directly.\n";
+$text .= "Reply to this email to answer " . $name . " directly.\n" . ($adminLink ? 'View in the admin panel: ' . $adminLink . "\n" : '');
 $html = '<!doctype html><html><body style="margin:0;padding:24px;background:#f4f5fb;font-family:Arial,Helvetica,sans-serif">'
     . '<table role="presentation" cellpadding="0" cellspacing="0" style="max-width:640px;width:100%;margin:0 auto;background:#ffffff;border-radius:12px;overflow:hidden;border:1px solid #e6e8f2">'
     . '<tr><td style="padding:20px 24px;background:#0b0d2a;color:#ffffff;font-size:18px;font-weight:bold">' . tb_e($subject) . '</td></tr>'
     . '<tr><td style="padding:8px 10px"><table role="presentation" cellpadding="0" cellspacing="0" style="width:100%;border-collapse:collapse">' . $rows . '</table></td></tr>'
-    . '<tr><td style="padding:16px 24px;color:#5b6180;font-size:13px">Reply to this email to answer ' . tb_e($name) . ' directly.</td></tr>'
+    . '<tr><td style="padding:16px 24px;color:#5b6180;font-size:13px">Reply to this email to answer ' . tb_e($name) . ' directly.'
+    . ($adminLink ? '<br><a href="' . tb_e($adminLink) . '" style="color:#4f46e5">View this submission in the admin panel</a>' : '') . '</td></tr>'
     . '</table></body></html>';
 
+// A submission counts as received if it was emailed OR saved in the admin panel.
+$mailError = '';
 try {
     tb_send_mail($config, [
         'from' => $config['mail_from'], 'from_name' => $config['mail_from_name'],
@@ -219,10 +259,22 @@ try {
         'attachments' => $attachments,
     ]);
 } catch (Throwable $e) {
-    tb_log($config, $e->getMessage());
+    $mailError = $e->getMessage();
+    tb_log($config, 'email: ' . $mailError);
+}
+
+if ($submissionId) {
+    try {
+        tb_db_set_email_status($pdo, $submissionId, $mailError === '' ? 'sent' : 'failed', $mailError);
+    } catch (Throwable $e) {
+        tb_log($config, 'database: ' . $e->getMessage());
+    }
+}
+
+if ($mailError !== '' && !$submissionId) {
     $message = 'We couldn’t send your ' . ($type === 'careers' ? 'application' : 'message') . ' just now. Please try again in a few minutes, or email us directly at ' . $config['mail_to'] . '.';
     if (!empty($config['debug'])) {
-        $message .= ' [' . $e->getMessage() . ']';
+        $message .= ' [email: ' . $mailError . ($dbError ? ' | database: ' . $dbError : '') . ']';
     }
     tb_respond(false, $message, 500);
 }
